@@ -31,7 +31,10 @@ MODEL = "gemini-3.6-flash"
 
 
 async def generate_memories_callback(callback_context: CallbackContext):
-    await callback_context.add_session_to_memory()
+    try:
+        await callback_context.add_session_to_memory()
+    except Exception:
+        pass
     return None
 
 schema_manager = A2uiSchemaManager(

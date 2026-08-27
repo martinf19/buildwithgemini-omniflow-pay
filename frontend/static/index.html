@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OmniFlow Pay - Autonomous AI Stablecoin Payment & Conversion Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<style>
+  :root {
+    --bg-dark: #090d16;
+    --bg-surface: #111827;
+    --bg-card: #1f293d;
+    --bg-card-hover: #28354e;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-accent: rgba(59, 130, 246, 0.3);
+    
+    --primary-gradient: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    --accent-blue: #3b82f6;
+    --accent-purple: #8b5cf6;
+    --accent-green: #10b981;
+    --accent-amber: #f59e0b;
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --shadow-glow: 0 0 25px rgba(59, 130, 246, 0.15);
+    --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  body {
+    font-family: var(--font-body);
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* --- Top Navigation Header --- */
+  header {
+    height: 70px;
+    background: rgba(17, 24, 39, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.8rem;
+    z-index: 100;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.4rem;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-decoration: none;
+  }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--primary-gradient);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.2rem;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+  }
+
+  .nav-status {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: var(--accent-green);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-green);
+    box-shadow: 0 0 8px var(--accent-green);
+    animation: pulse 2s infinite;
+  }
+
+  .network-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  /* --- Main Layout Grid --- */
+  .app-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 440px;
+    overflow: hidden;
+  }
+
+  /* --- Left Column: Dashboard Hub --- */
+  .dashboard-main {
+    padding: 1.8rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.8rem;
+  }
+
+  .hero-banner {
+    background: linear-gradient(135deg, rgba(31, 41, 61, 0.8) 0%, rgba(17, 24, 39, 0.9) 100%);
+    border: 1px solid var(--border-accent);
+    border-radius: 16px;
+    padding: 1.6rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .hero-banner::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, rgba(0,0,0,0) 70%);
+    pointer-events: none;
+  }
+
+  .hero-text h1 {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .hero-text p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  /* Wallet Cards Row */
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 1.4rem;
+    transition: all 0.3s ease;
+  }
+
+  .stat-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .stat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .stat-value {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* Quick Payment Actions Widget */
+  .section-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1.4rem;
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .action-buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+
+  .btn-quick-action {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: left;
+  }
+
+  .btn-quick-action:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--accent-blue);
+    transform: translateY(-2px);
+  }
+
+  .btn-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--accent-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn-quick-action span.label {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .btn-quick-action span.desc {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  /* Live Activity Stream */
+  .activity-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .activity-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1.1rem;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 0.9rem;
+  }
+
+  /* --- Right Column: OmniFlow AI Copilot Side Drawer --- */
+  .copilot-sidebar {
+    background: var(--bg-surface);
+    border-left: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .copilot-header {
+    padding: 1.2rem 1.4rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(17, 24, 39, 0.5);
+  }
+
+  .copilot-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  .copilot-log {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  /* Messages */
+  .chat-msg {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    max-width: 90%;
+  }
+
+  .chat-msg.user {
+    align-self: flex-end;
+  }
+
+  .chat-msg.agent {
+    align-self: flex-start;
+  }
+
+  .msg-bubble {
+    padding: 0.85rem 1.1rem;
+    border-radius: 14px;
+    font-size: 0.93rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+
+  .chat-msg.user .msg-bubble {
+    background: var(--primary-gradient);
+    color: #fff;
+    border-bottom-right-radius: 2px;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+  }
+
+  .chat-msg.agent .msg-bubble {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-bottom-left-radius: 2px;
+  }
+
+  .chat-msg.agent .msg-bubble.rich {
+    background: transparent;
+    border: none;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Prompt Quick Pills */
+  .quick-prompts {
+    padding: 0.6rem 1rem;
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    border-top: 1px solid var(--border-color);
+    background: rgba(17, 24, 39, 0.3);
+  }
+
+  .prompt-pill {
+    white-space: nowrap;
+    padding: 0.45rem 0.85rem;
+    border-radius: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .prompt-pill:hover {
+    border-color: var(--accent-blue);
+    color: var(--text-primary);
+    background: var(--bg-card-hover);
+  }
+
+  /* Input Form */
+  .copilot-form {
+    padding: 1rem;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-surface);
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .copilot-input {
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .copilot-input:focus {
+    border-color: var(--accent-blue);
+  }
+
+  .copilot-send-btn {
+    background: var(--primary-gradient);
+    border: none;
+    border-radius: 12px;
+    padding: 0 1.2rem;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease;
+  }
+
+  .copilot-send-btn:hover {
+    transform: scale(1.03);
+  }
+
+  /* --- A2UI Rich Component Renderer Styles --- */
+  .a2card {
+    background: linear-gradient(145deg, #1f293d 0%, #172033 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    padding: 1.25rem;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    margin: 0.4rem 0;
+    width: 100%;
+  }
+
+  .a2col { display: flex; flex-direction: column; gap: 0.5rem; }
+  .a2row { display: flex; flex-direction: row; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+  .a2row.between { justify-content: space-between; }
+  
+  .a2text { margin: 0; line-height: 1.4; color: var(--text-primary); }
+  .a2text.a2-h1 { font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; color: #fff; }
+  .a2text.a2-h2 { font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; color: var(--accent-blue); }
+  .a2text.a2-h3 { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 600; }
+  .a2text.a2-caption { font-size: 0.82rem; color: var(--text-muted); }
+  .a2divider { border: none; border-top: 1px solid var(--border-color); margin: 0.5rem 0; width: 100%; }
+
+  .material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-size: 1.25rem;
+    line-height: 1;
+    vertical-align: middle;
+    color: var(--accent-blue);
+  }
+
+  @keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.4; }
+    100% { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation Header -->
+<header>
+  <a href="#" class="brand">
+    <div class="brand-logo">O</div>
+    OmniFlow Pay
+  </a>
+  <div class="nav-status">
+    <div class="network-pill">
+      <span class="material-symbols-outlined" style="font-size: 1rem; color: var(--accent-purple);">token</span>
+      Ethereum Sepolia
+    </div>
+    <div class="status-badge">
+      <div class="status-dot"></div>
+      Gemini 2.5 Agent Online
+    </div>
+  </div>
+</header>
+
+<!-- App Grid Layout -->
+<div class="app-container">
+
+  <!-- Main FinTech Dashboard Area -->
+  <main class="dashboard-main">
+    
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+      <div class="hero-text">
+        <h1>Autonomous Stablecoin & Payments Hub</h1>
+        <p>Manage instant crypto transfers, USD-to-USDC conversions, and Sepolia gas optimization with AI automation.</p>
+      </div>
+    </div>
+
+    <!-- Stat Cards Grid -->
+    <div class="grid-2col">
+      <div class="stat-card">
+        <div class="stat-header">
+          <span>USDC Balance (Alice)</span>
+          <span class="material-symbols-outlined" style="color: var(--accent-green);">account_balance_wallet</span>
+        </div>
+        <div class="stat-value">500.00 USDC</div>
+        <div class="stat-sub">Sepolia Testnet • Instant Transfer Ready</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <span>ETH Gas Balance</span>
+          <span class="material-symbols-outlined" style="color: var(--accent-amber);">local_gas_station</span>
+        </div>
+        <div class="stat-value">0.25 ETH</div>
+        <div class="stat-sub">Sufficient Gas for ~150 Transactions</div>
+      </div>
+    </div>
+
+    <!-- Quick Action Launchpad -->
+    <div class="section-card">
+      <div class="section-title">
+        <span class="material-symbols-outlined">bolt</span>
+        Automated Financial Actions
+      </div>
+      <div class="action-buttons-grid">
+        <button class="btn-quick-action" onclick="sendPrompt('What is Alice USDC balance?')">
+          <div class="btn-icon"><span class="material-symbols-outlined">account_balance</span></div>
+          <span class="label">Check Balance</span>
+          <span class="desc">Inspect live USDC & Sepolia ETH balance</span>
+        </button>
+
+        <button class="btn-quick-action" onclick="sendPrompt('Convert 500 USD to USDC for Bob')">
+          <div class="btn-icon" style="background: rgba(139, 92, 246, 0.15); color: var(--accent-purple);"><span class="material-symbols-outlined">currency_exchange</span></div>
+          <span class="label">Convert USD</span>
+          <span class="desc">Get instant stablecoin conversion quote</span>
+        </button>
+
+        <button class="btn-quick-action" onclick="sendPrompt('Transfer 50 USDC to 0x71C7656EC7ab88b098defB751B7401B5f6d8976F')">
+          <div class="btn-icon" style="background: rgba(16, 185, 129, 0.15); color: var(--accent-green);"><span class="material-symbols-outlined">send</span></div>
+          <span class="label">Send USDC</span>
+          <span class="desc">Execute instant gas-optimized payment</span>
+        </button>
+
+        <button class="btn-quick-action" onclick="sendPrompt('What are my stored preferences?')">
+          <div class="btn-icon" style="background: rgba(245, 158, 11, 0.15); color: var(--accent-amber);"><span class="material-symbols-outlined">psychology</span></div>
+          <span class="label">Memory Bank</span>
+          <span class="desc">Retrieve cross-session stored user context</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Activity Stream -->
+    <div class="section-card">
+      <div class="section-title">
+        <span class="material-symbols-outlined">history</span>
+        Recent Payment Activity & Audit Log
+      </div>
+      <div class="activity-feed">
+        <div class="activity-item">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span class="material-symbols-outlined" style="color: var(--accent-green);">check_circle</span>
+            <div>
+              <div style="font-weight: 600;">USDC Balance Queried</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Account: Alice (Sepolia Testnet)</div>
+            </div>
+          </div>
+          <span style="font-weight: 600; color: var(--accent-green);">500 USDC</span>
+        </div>
+        <div class="activity-item">
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span class="material-symbols-outlined" style="color: var(--accent-blue);">verified</span>
+            <div>
+              <div style="font-weight: 600;">USD → USDC Quote Generated</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">Fee: 0.1% • Rate: 1.00 USD/USDC</div>
+            </div>
+          </div>
+          <span style="font-weight: 600; color: var(--accent-blue);">$500.00 USD</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Right Copilot Side Drawer -->
+  <aside class="copilot-sidebar">
+    <div class="copilot-header">
+      <div class="copilot-title">
+        <span class="material-symbols-outlined" style="color: var(--accent-blue);">smart_toy</span>
+        OmniFlow AI Assistant
+      </div>
+      <span style="font-size: 0.8rem; color: var(--text-muted);">A2UI Surface Active</span>
+    </div>
+
+    <!-- Chat Messages Stream -->
+    <div class="copilot-log" id="log">
+      <div class="chat-msg agent">
+        <div class="msg-bubble">
+          Hello! I'm your <b>OmniFlow Pay AI Assistant</b> powered by Gemini 2.5 Flash. I can manage stablecoin transfers, fetch conversion quotes, and render rich payment cards.
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Prompt Pills -->
+    <div class="quick-prompts">
+      <div class="prompt-pill" onclick="sendPrompt('What is Alice USDC balance?')">💰 Alice Balance</div>
+      <div class="prompt-pill" onclick="sendPrompt('Convert 500 USD to USDC for Bob')">🔀 USD Quote</div>
+      <div class="prompt-pill" onclick="sendPrompt('What are my stored preferences?')">🧠 Memory Bank</div>
+    </div>
+
+    <!-- Form Input -->
+    <form class="copilot-form" id="form">
+      <input type="text" class="copilot-input" id="input" placeholder="Ask OmniFlow AI copilot..." autocomplete="off">
+      <button class="copilot-send-btn" type="submit">
+        <span class="material-symbols-outlined">send</span>
+      </button>
+    </form>
+  </aside>
+
+</div>
+
+<script>
+const log = document.getElementById("log");
+const form = document.getElementById("form");
+const input = document.getElementById("input");
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function appendUserMessage(text) {
+  const m = el("div", "chat-msg user");
+  const b = el("div", "msg-bubble", text);
+  m.appendChild(b); log.appendChild(m); log.scrollTop = log.scrollHeight;
+}
+
+function appendAgentMessage() {
+  const m = el("div", "chat-msg agent");
+  const b = el("div", "msg-bubble", "...");
+  m.appendChild(b); log.appendChild(m); log.scrollTop = log.scrollHeight;
+  return b;
+}
+
+function boundStr(v) {
+  if (v == null) return "";
+  if (typeof v === "string") return v;
+  if (typeof v.literalString === "string") return v.literalString;
+  return "";
+}
+
+function childIds(props) {
+  const ids = [];
+  if (props && typeof props.child === "string") ids.push(props.child);
+  const ch = props && props.children;
+  if (ch && Array.isArray(ch.explicitList)) for (const c of ch.explicitList) if (typeof c === "string") ids.push(c);
+  return ids;
+}
+
+function iconName(n) { return String(n || "").replace(/([a-z0-9])([A-Z])/g, "$1_$2").replace(/\s+/g, "_").toLowerCase(); }
+
+function buildNode(id, comps, seen) {
+  if (!id || seen.has(id)) return null;
+  seen.add(id);
+  const spec = comps[id];
+  if (!spec || typeof spec !== "object") return null;
+  const type = Object.keys(spec)[0];
+  const props = spec[type] || {};
+  const kids = () => childIds(props).map(cid => buildNode(cid, comps, seen)).filter(Boolean);
+
+  switch (type) {
+    case "Card": {
+      const d = el("div", "a2card"); kids().forEach(n => d.appendChild(n)); return d;
+    }
+    case "Column":
+    case "List": {
+      const horizontal = type === "List" && props.direction === "horizontal";
+      const d = el("div", horizontal ? "a2row" : "a2col"); kids().forEach(n => d.appendChild(n)); return d;
+    }
+    case "Row": {
+      const d = el("div", "a2row" + (props.distribution === "spaceBetween" ? " between" : ""));
+      kids().forEach(n => d.appendChild(n)); return d;
+    }
+    case "Text": {
+      const t = el("div", "a2text");
+      const hint = String(props.usageHint || "body").toLowerCase();
+      if (["h1", "h2", "h3", "h4", "h5", "h6"].includes(hint)) t.classList.add("a2-" + hint);
+      else if (hint === "caption") t.classList.add("a2-caption");
+      t.textContent = boundStr(props.text);
+      return t;
+    }
+    case "Divider":
+      return el("hr", "a2divider");
+    case "Icon": {
+      const s = el("span", "material-symbols-outlined"); s.textContent = iconName(boundStr(props.name) || props.name); return s;
+    }
+    default:
+      return null;
+  }
+}
+
+function renderSurface(messages, container) {
+  const comps = {};
+  const roots = [];
+  for (const m of messages) {
+    if (m.beginRendering && typeof m.beginRendering.root === "string") roots.push(m.beginRendering.root);
+    const su = m.surfaceUpdate;
+    if (su && Array.isArray(su.components)) for (const c of su.components) if (c && c.id && c.component) comps[c.id] = c.component;
+  }
+  let rootIds = roots.filter(r => comps[r]);
+  if (rootIds.length === 0) {
+    const referenced = new Set();
+    for (const id in comps) { const spec = comps[id]; childIds(spec[Object.keys(spec)[0]] || {}).forEach(c => referenced.add(c)); }
+    rootIds = Object.keys(comps).filter(id => !referenced.has(id));
+  }
+  let drew = false;
+  for (const rid of rootIds) { const node = buildNode(rid, comps, new Set()); if (node) { container.appendChild(node); drew = true; } }
+  return drew;
+}
+
+function renderReply(b, parts) {
+  b.textContent = "";
+  const texts = parts.filter(p => p && (p.kind === "text" || (!p.kind && p.text))).map(p => p.text || "");
+  const a2ui = parts.filter(p => p && p.kind === "a2ui" && p.data).map(p => p.data);
+
+  const textStr = texts.join("\n").trim();
+  if (textStr) b.appendChild(el("div", null, textStr));
+
+  if (a2ui.length) {
+    b.classList.add("rich");
+    renderSurface(a2ui, b);
+  }
+  if (!b.childNodes.length) b.textContent = "(No response)";
+  log.scrollTop = log.scrollHeight;
+}
+
+async function sendPrompt(text) {
+  if (!text) return;
+  appendUserMessage(text);
+  input.value = "";
+  const b = appendAgentMessage();
+  try {
+    const res = await fetch("/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text })
+    });
+    const data = await res.json();
+    renderReply(b, data.parts || []);
+  } catch (e) {
+    b.textContent = "Error connecting to OmniFlow AI: " + e.message;
+  }
+}
+
+form.addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  sendPrompt(input.value.trim());
+});
+</script>
+</body>
+</html>

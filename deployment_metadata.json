@@ -1,7 +1,7 @@
 {
-  "remote_agent_runtime_id": "projects/586923797852/locations/us-east1/reasoningEngines/6151406917592809472",
+  "remote_agent_runtime_id": "projects/586923797852/locations/us-east1/reasoningEngines/6107215346249236480",
   "deployment_target": "agent_runtime",
   "is_a2a": true,
   "agent_directory": "app",
-  "deployment_timestamp": "2026-08-27T22:17:20.802765+00:00"
+  "deployment_timestamp": "2026-08-27T22:48:50.327244+00:00"
 }
